@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Play the classic Snake game with a modern neon twist. Navigate your snake, eat food, and set high scores!" />
+  <meta name="keywords" content="snake game, classic game, neon snake, browser game, online game" />
+  <meta name="author" content="Snake Neon" />
+  <meta property="og:title" content="Snake Neon — Classic Reimagined" />
+  <meta property="og:description"
+    content="Play the classic Snake game with a stunning neon aesthetic. Chase high scores and unlock new speeds!" />
+  <meta property="og:type" content="website" />
+  <title>Snake Neon — Classic Reimagined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Animated background particles -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🐍</span>
+      <span class="logo-text">Snake<span class="logo-accent">Neon</span></span>
+    </div>
+    <div class="header-stats">
+      <div class="stat-badge" id="highScoreBadge">
+        <span class="stat-label">HIGH SCORE</span>
+        <span class="stat-value" id="highScoreDisplay">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main game area -->
+  <main class="main">
+    <!-- Score panel -->
+    <div class="score-panel">
+      <div class="score-item">
+        <span class="score-label">SCORE</span>
+        <span class="score-value" id="scoreDisplay">0</span>
+      </div>
+      <div class="score-item">
+        <span class="score-label">LEVEL</span>
+        <span class="score-value" id="levelDisplay">1</span>
+      </div>
+      <div class="score-item">
+        <span class="score-label">LENGTH</span>
+        <span class="score-value" id="lengthDisplay">1</span>
+      </div>
+    </div>
+
+    <!-- Game container -->
+    <div class="game-container">
+      <!-- Canvas -->
+      <canvas id="gameCanvas" width="480" height="480" aria-label="Snake game canvas"></canvas>
+
+      <!-- Overlay screens -->
+      <div class="overlay" id="startScreen">
+        <div class="overlay-content">
+          <h1 class="overlay-title">Snake<span class="overlay-accent">Neon</span></h1>
+          <p class="overlay-subtitle">Classic reimagined with neon flair</p>
+          <div class="controls-hint">
+            <div class="hint-row"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or
+              <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+            <span class="hint-text">to move</span>
+            <div class="hint-row"><kbd>Space</kbd> to pause</div>
+          </div>
+          <button class="btn-primary" id="startBtn">
+            <span class="btn-text">START GAME</span>
+            <span class="btn-glow"></span>
+          </button>
+          <div class="difficulty-selector">
+            <span class="diff-label">DIFFICULTY</span>
+            <div class="diff-options">
+              <button class="diff-btn" data-speed="150" id="easyBtn">EASY</button>
+              <button class="diff-btn active" data-speed="100" id="normalBtn">NORMAL</button>
+              <button class="diff-btn" data-speed="60" id="hardBtn">HARD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="pauseScreen">
+        <div class="overlay-content">
+          <h2 class="overlay-title">PAUSED</h2>
+          <p class="overlay-subtitle">Take a breath 😌</p>
+          <button class="btn-primary" id="resumeBtn">
+            <span class="btn-text">RESUME</span>
+            <span class="btn-glow"></span>
+          </button>
+          <button class="btn-secondary" id="restartFromPauseBtn">RESTART</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="gameOverScreen">
+        <div class="overlay-content">
+          <div class="gameover-emoji">💀</div>
+          <h2 class="overlay-title game-over-title">GAME OVER</h2>
+          <div class="final-scores">
+            <div class="final-score-item">
+              <span class="final-score-label">YOUR SCORE</span>
+              <span class="final-score-value" id="finalScore">0</span>
+            </div>
+            <div class="final-score-item" id="newHighScorePanel" style="display:none;">
+              <span class="final-score-label new-record">🏆 NEW HIGH SCORE!</span>
+            </div>
+          </div>
+          <button class="btn-primary" id="playAgainBtn">
+            <span class="btn-text">PLAY AGAIN</span>
+            <span class="btn-glow"></span>
+          </button>
+          <button class="btn-secondary" id="mainMenuBtn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile controls -->
+    <div class="mobile-controls">
+      <div class="mobile-controls-grid">
+        <div></div>
+        <button class="mobile-btn" id="mobileUp" aria-label="Move Up">▲</button>
+        <div></div>
+        <button class="mobile-btn" id="mobileLeft" aria-label="Move Left">◄</button>
+        <button class="mobile-btn mobile-btn-pause" id="mobilePause" aria-label="Pause">⏸</button>
+        <button class="mobile-btn" id="mobileRight" aria-label="Move Right">►</button>
+        <div></div>
+        <button class="mobile-btn" id="mobileDown" aria-label="Move Down">▼</button>
+        <div></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Built with ❤️ using pure HTML, CSS madeby Dhanesh &amp; JS · Ready for Netlify</p>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+
+</html>
